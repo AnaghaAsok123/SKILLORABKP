@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignments - Skillora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>Skillora</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="teacher-dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <section id="assignments">
+
+        <div class="assignment-header">
+            <h1>Assignment Management</h1>
+            <p>Create and manage practice assignments for your students.</p>
+        </div>
+
+        <div class="assignment-form-card">
+
+            <h2>Create New Assignment</h2>
+
+            <form id="assignmentForm">
+
+                <label>Assignment Title</label>
+                <input
+                    type="text"
+                    id="assignmentTitle"
+                    value="What is Machine Learning?"
+                    required
+                >
+
+                <label>Assignment Description</label>
+                <textarea id="assignmentDescription" rows="6" required>1. Define Machine Learning.
+2. Explain how Machine Learning works.
+3. Describe three real-life applications of Machine Learning.
+4. Give two everyday examples of Machine Learning.</textarea>
+
+                <label>Submission Deadline</label>
+                <input type="date" id="assignmentDeadline" required>
+
+                <button type="submit">Create Assignment</button>
+
+            </form>
+
+        </div>
+
+        <div class="created-assignment-section">
+
+            <h2>Created Assignments</h2>
+
+            <p>View and manage the assignments you have created.</p>
+
+            <div id="assignmentList">
+                <p>No assignments created yet.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

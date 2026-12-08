@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Technical Preparation - Skillora</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Technology Logos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+</head>
+
+<body class="skillora-technical">
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>Skillora</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="student-dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+
+    <!-- Main Technical Preparation Section -->
+    <main class="technical-page">
+
+        <!-- Page Heading -->
+        <div class="technical-heading">
+
+            <h1>Technical Preparation</h1>
+
+            <p>
+                Build your technical knowledge and strengthen your
+                programming skills for placement opportunities.
+            </p>
+
+        </div>
+
+
+        <!-- Subject Heading -->
+        <h2 class="technical-section-heading">
+            Explore Your Subjects
+        </h2>
+
+
+        <!-- Floating Subject Bubbles -->
+        <div class="technical-card-container">
+
+
+            <!-- Python -->
+            <a href="python.html" class="technical-card-link">
+                <div class="technical-card">
+
+                    <div class="subject-bubble">
+                        <i class="devicon-python-plain colored"></i>
+                    </div>
+
+                    <h3>Python</h3>
+
+                </div>
+            </a>
+
+
+            <!-- Java -->
+            <a href="java.html" class="technical-card-link">
+                <div class="technical-card">
+
+                    <div class="subject-bubble">
+                        <i class="devicon-java-plain colored"></i>
+                    </div>
+
+                    <h3>Java</h3>
+
+                </div>
+            </a>
+
+
+            <!-- C and C++ -->
+            <a href="cpp.html" class="technical-card-link">
+                <div class="technical-card">
+
+                    <div class="subject-bubble">
+                        <i class="devicon-cplusplus-plain colored"></i>
+                    </div>
+
+                    <h3>C and C++</h3>
+
+                </div>
+            </a>
+
+
+            <!-- SQL and DBMS -->
+            <a href="sql.html" class="technical-card-link">
+                <div class="technical-card">
+
+                    <div class="subject-bubble">
+                        <i class="devicon-mysql-plain colored"></i>
+                    </div>
+
+                    <h3>SQL and DBMS</h3>
+
+                </div>
+            </a>
+
+
+            <!-- Data Structures -->
+            <a href="data-structures.html" class="technical-card-link">
+                <div class="technical-card">
+
+                    <div class="subject-bubble ds-bubble">
+                        DS
+                    </div>
+
+                    <h3>Data Structures</h3>
+
+                </div>
+            </a>
+
+
+            <!-- Web Development -->
+            <a href="web-development.html" class="technical-card-link">
+                <div class="technical-card">
+
+                    <div class="subject-bubble web-bubble">
+                        <i class="devicon-html5-plain colored"></i>
+                        <i class="devicon-css3-plain colored"></i>
+                        <i class="devicon-javascript-plain colored"></i>
+                    </div>
+
+                    <h3>Web Development</h3>
+
+                </div>
+            </a>
+
+
+        </div>
+
+
+        <!-- Skillora AI Assistant -->
+        <section class="technical-ai-section">
+
+            <div>
+
+                <span class="technical-label">COMING SOON</span>
+
+                <h2>Skillora AI Assistant</h2>
+
+                <p>
+                    Have a technical question? Get explanations,
+                    examples and learning support from your
+                    personal AI assistant.
+                </p>
+
+            </div>
+
+            <div class="technical-ai-icon">
+                ✦
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Subject Bubble Pop Animation -->
+    <script>
+
+        document.querySelectorAll(".technical-card-link").forEach(link => {
+
+            link.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                const destination = this.href;
+
+                this.classList.add("pop");
+
+                setTimeout(() => {
+
+                    window.location.href = destination;
+
+                }, 350);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

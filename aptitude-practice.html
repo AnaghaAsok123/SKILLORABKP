@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Lesson - Skillora</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .practice-page {
+            width: 88%;
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .practice-label {
+            color: #067173;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .practice-page h1 {
+            color: #26343b;
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .practice-category {
+            color: #067173;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .practice-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e5eeee;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .practice-content h2 {
+            color: #26343b;
+            margin-top: 0;
+        }
+
+        .practice-content p {
+            color: #68777b;
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #067173;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 550px) {
+            .practice-page h1 {
+                font-size: 28px;
+            }
+
+            .practice-content {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="skillora-aptitude">
+
+    <nav class="aptitude-nav">
+        <h2>Skillora</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="aptitude.html">Aptitude Practice</a>
+            <a href="student-dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="practice-page">
+
+        <span class="practice-label">APTITUDE LEARNING</span>
+
+        <h1 id="topicTitle">Loading topic...</h1>
+
+        <p class="practice-category" id="categoryTitle"></p>
+
+        <section class="practice-content">
+            <h2>About This Topic</h2>
+            <p id="topicDescription"></p>
+        </section>
+
+        <a href="aptitude.html" class="back-link">
+            ← Back to Aptitude Topics
+        </a>
+
+    </main>
+
+    <script>
+        const topics = {
+            "percentages": {
+                category: "Quantitative Aptitude",
+                title: "Percentages",
+                description: "Learn how to calculate percentages, convert fractions and decimals into percentages, and solve percentage increase and decrease problems."
+            },
+            "profit-loss": {
+                category: "Quantitative Aptitude",
+                title: "Profit and Loss",
+                description: "Understand cost price, selling price, profit, loss, and how to calculate profit and loss percentages."
+            },
+            "ratio": {
+                category: "Quantitative Aptitude",
+                title: "Ratio and Proportion",
+                description: "Learn how to compare quantities using ratios and solve problems involving direct and inverse proportion."
+            },
+            "averages": {
+                category: "Quantitative Aptitude",
+                title: "Averages",
+                description: "Understand the concept of average and practise finding averages of numbers and solving related problems."
+            },
+            "time-work": {
+                category: "Quantitative Aptitude",
+                title: "Time and Work",
+                description: "Learn how to solve problems involving work, efficiency, and the time taken by individuals or groups to complete a task."
+            },
+            "speed-distance": {
+                category: "Quantitative Aptitude",
+                title: "Time, Speed and Distance",
+                description: "Understand the relationship between speed, distance, and time, and practise solving travel-related numerical problems."
+            },
+            "simple-interest": {
+                category: "Quantitative Aptitude",
+                title: "Simple and Compound Interest",
+                description: "Learn how to calculate simple interest, compound interest, principal, rate, and amount over time."
+            },
+            "number-system": {
+                category: "Quantitative Aptitude",
+                title: "Number System",
+                description: "Explore types of numbers, divisibility rules, factors, multiples, prime numbers, and remainders."
+            },
+            "number-series": {
+                category: "Logical Reasoning",
+                title: "Number Series",
+                description: "Identify number patterns, understand common sequences, and find missing or incorrect numbers."
+            },
+            "coding-decoding": {
+                category: "Logical Reasoning",
+                title: "Coding and Decoding",
+                description: "Learn how letters, words, and numbers are encoded using patterns and rules, then practise identifying those rules."
+            },
+            "blood-relations": {
+                category: "Logical Reasoning",
+                title: "Blood Relations",
+                description: "Understand family relationships and solve questions involving parents, siblings, grandparents, and other relatives."
+            },
+            "directions": {
+                category: "Logical Reasoning",
+                title: "Direction Sense",
+                description: "Practise questions involving directions, turns, distances, and the final position of a person."
+            },
+            "seating": {
+                category: "Logical Reasoning",
+                title: "Seating Arrangement",
+                description: "Learn to arrange people or objects using clues involving positions, directions, and relative relationships."
+            },
+            "syllogisms": {
+                category: "Logical Reasoning",
+                title: "Syllogisms",
+                description: "Understand statements and conclusions, and practise deciding which conclusions logically follow."
+            },
+            "analogies": {
+                category: "Logical Reasoning",
+                title: "Analogies",
+                description: "Identify relationships between pairs of words, numbers, or objects and apply the same relationship to another pair."
+            },
+            "odd-one-out": {
+                category: "Logical Reasoning",
+                title: "Odd One Out",
+                description: "Find the item that does not belong to a group by identifying differences in meaning, pattern, number, or category."
+            },
+            "synonyms": {
+                category: "Verbal Ability",
+                title: "Synonyms",
+                description: "Build vocabulary by learning words with similar meanings and choosing the correct synonym in a sentence."
+            },
+            "antonyms": {
+                category: "Verbal Ability",
+                title: "Antonyms",
+                description: "Improve vocabulary by identifying words with opposite meanings and understanding their usage."
+            },
+            "sentence-correction": {
+                category: "Verbal Ability",
+                title: "Sentence Correction",
+                description: "Identify grammatical errors and improve sentences involving subject-verb agreement, word order, and correct usage."
+            },
+            "articles": {
+                category: "Verbal Ability",
+                title: "Articles",
+                description: "Learn the correct use of the articles a, an, and the in different sentences and situations."
+            },
+            "prepositions": {
+                category: "Verbal Ability",
+                title: "Prepositions",
+                description: "Understand prepositions of time, place, and direction, and practise choosing the correct preposition in sentences."
+            },
+            "tenses": {
+                category: "Verbal Ability",
+                title: "Tenses",
+                description: "Learn present, past, and future tenses, including their forms and correct usage in everyday sentences."
+            },
+            "fill-blanks": {
+                category: "Verbal Ability",
+                title: "Fill in the Blanks",
+                description: "Use grammar, vocabulary, and sentence context to select the most suitable word or phrase."
+            },
+            "comprehension": {
+                category: "Verbal Ability",
+                title: "Reading Comprehension",
+                description: "Develop reading skills by understanding passages, identifying main ideas, and answering questions based on the text."
+            },
+            "tables": {
+                category: "Data Interpretation",
+                title: "Tables",
+                description: "Learn to read tabular data, compare values, calculate totals, and answer questions using information in tables."
+            },
+            "bar-graphs": {
+                category: "Data Interpretation",
+                title: "Bar Graphs",
+                description: "Understand how to interpret bar graphs, compare categories, identify differences, and calculate values."
+            },
+            "pie-charts": {
+                category: "Data Interpretation",
+                title: "Pie Charts",
+                description: "Learn how pie charts represent proportions and practise calculating percentages, angles, and category values."
+            },
+            "line-graphs": {
+                category: "Data Interpretation",
+                title: "Line Graphs",
+                description: "Analyse changes and trends over time using line graphs and answer questions involving increases and decreases."
+            },
+            "caselets": {
+                category: "Data Interpretation",
+                title: "Caselets",
+                description: "Read information presented in paragraphs and organise the data to solve numerical and comparison questions."
+            },
+            "mixed-data": {
+                category: "Data Interpretation",
+                title: "Mixed Data Sets",
+                description: "Practise analysing information from multiple data formats, such as tables, charts, and graphs, together."
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const selectedTopic = params.get("topic");
+        const topic = topics[selectedTopic];
+
+        if (topic) {
+            document.getElementById("topicTitle").textContent = topic.title;
+            document.getElementById("categoryTitle").textContent = topic.category;
+            document.getElementById("topicDescription").textContent = topic.description;
+            document.title = topic.title + " - Skillora";
+        } else {
+            document.getElementById("topicTitle").textContent = "Topic Not Found";
+            document.getElementById("categoryTitle").textContent = "";
+            document.getElementById("topicDescription").textContent =
+                "Please return to Aptitude Practice and select a valid topic.";
+        }
+    </script>
+
+</body>
+</html>

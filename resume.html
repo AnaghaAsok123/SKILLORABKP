@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Builder - Skillora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="skillora-resume">
+
+    <!-- NAVIGATION -->
+    <nav class="resume-nav">
+        <h2>Skillora</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="student-dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+
+    <main class="resume-page">
+
+        <!-- MAIN HEADING -->
+        <div class="resume-heading">
+
+            <h1>Build Your Resume</h1>
+
+            <p>
+                Showcase your skills, experience and achievements.
+            </p>
+
+        </div>
+
+
+        <!-- RESUME TEMPLATE SELECTION -->
+        <section class="resume-template-selection">
+
+            <!-- LEFT SIDE TEXT -->
+            <div class="template-heading">
+
+                <h2>Choose Your Resume Template</h2>
+
+                <p>
+                    Find a design that represents you professionally.
+                </p>
+
+            </div>
+
+
+            <!-- RIGHT SIDE: FOUR RESUME MODELS -->
+            <div class="template-grid">
+
+
+                <!-- MODEL 1: ATS FRIENDLY -->
+                <button type="button"
+                    class="template-card active"
+                    data-template="ats"
+                    aria-pressed="true">
+
+                    <div class="template-info">
+
+                        <span class="template-number">
+                            01 / CLASSIC
+                        </span>
+
+                        <strong>ATS-Friendly</strong>
+
+                        <small>
+                            Professional and recruiter-friendly layout.
+                        </small>
+
+                        <span class="template-status">
+                            ✓ Selected
+                        </span>
+
+                    </div>
+
+
+                    <div class="template-thumb thumb-ats">
+
+                        <div class="thumb-ats-name"></div>
+
+                        <div class="thumb-ats-contact"></div>
+
+                        <div class="thumb-line"></div>
+
+                        <div class="thumb-ats-heading"></div>
+
+                        <div class="thumb-lines"></div>
+
+                        <div class="thumb-ats-heading"></div>
+
+                        <div class="thumb-lines short"></div>
+
+                        <div class="thumb-ats-heading"></div>
+
+                        <div class="thumb-lines"></div>
+
+                    </div>
+
+                </button>
+
+
+
+                <!-- MODEL 2: MODERN PROFESSIONAL -->
+                <button type="button"
+                    class="template-card"
+                    data-template="modern"
+                    aria-pressed="false">
+
+                    <div class="template-info">
+
+                        <span class="template-number">
+                            02 / CORPORATE
+                        </span>
+
+                        <strong>Modern Professional</strong>
+
+                        <small>
+                            A contemporary two-column design.
+                        </small>
+
+                        <span class="template-status"></span>
+
+                    </div>
+
+
+                    <div class="template-thumb thumb-modern">
+
+                        <div class="thumb-modern-sidebar">
+
+                            <div class="thumb-modern-circle"></div>
+
+                            <div class="thumb-modern-line"></div>
+
+                            <div class="thumb-modern-line short"></div>
+
+                            <div class="thumb-modern-line"></div>
+
+                            <div class="thumb-modern-line short"></div>
+
+                        </div>
+
+
+                        <div class="thumb-modern-main">
+
+                            <div class="thumb-modern-name"></div>
+
+                            <div class="thumb-modern-subtitle"></div>
+
+                            <div class="thumb-modern-heading"></div>
+
+                            <div class="thumb-lines"></div>
+
+                            <div class="thumb-modern-heading"></div>
+
+                            <div class="thumb-lines short"></div>
+
+                            <div class="thumb-modern-heading"></div>
+
+                            <div class="thumb-lines"></div>
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+
+
+                <!-- MODEL 3: MINIMALIST -->
+                <button type="button"
+                    class="template-card"
+                    data-template="minimal"
+                    aria-pressed="false">
+
+                    <div class="template-info">
+
+                        <span class="template-number">
+                            03 / ELEGANT
+                        </span>
+
+                        <strong>Minimalist</strong>
+
+                        <small>
+                            Simple, refined and beautifully organised.
+                        </small>
+
+                        <span class="template-status"></span>
+
+                    </div>
+
+
+                    <div class="template-thumb thumb-minimal">
+
+                        <div class="thumb-minimal-name"></div>
+
+                        <div class="thumb-minimal-contact"></div>
+
+                        <div class="thumb-minimal-divider"></div>
+
+                        <div class="thumb-minimal-heading"></div>
+
+                        <div class="thumb-lines"></div>
+
+                        <div class="thumb-minimal-heading"></div>
+
+                        <div class="thumb-lines short"></div>
+
+                        <div class="thumb-minimal-heading"></div>
+
+                        <div class="thumb-lines"></div>
+
+                    </div>
+
+                </button>
+
+
+
+                <!-- MODEL 4: CREATIVE -->
+                <button type="button"
+                    class="template-card"
+                    data-template="creative"
+                    aria-pressed="false">
+
+                    <div class="template-info">
+
+                        <span class="template-number">
+                            04 / SIGNATURE
+                        </span>
+
+                        <strong>Creative</strong>
+
+                        <small>
+                            Distinctive styling with green accents.
+                        </small>
+
+                        <span class="template-status"></span>
+
+                    </div>
+
+
+                    <div class="template-thumb thumb-creative">
+
+                        <div class="thumb-creative-header">
+
+                            <div class="thumb-creative-name"></div>
+
+                            <div class="thumb-creative-contact"></div>
+
+                        </div>
+
+
+                        <div class="thumb-creative-heading"></div>
+
+                        <div class="thumb-lines"></div>
+
+                        <div class="thumb-creative-heading"></div>
+
+                        <div class="thumb-lines short"></div>
+
+                        <div class="thumb-creative-heading"></div>
+
+                        <div class="thumb-lines"></div>
+
+                    </div>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- RESUME BUILDER LAYOUT -->
+        <div class="resume-layout">
+
+
+            <!-- LEFT SIDE: INPUT FORM -->
+            <section class="resume-form">
+
+                <h2>Your Information</h2>
+
+                <p class="resume-hint">
+                    Fill in your details and customise your resume sections.
+                </p>
+
+
+                <form id="resumeForm">
+
+
+                    <!-- PERSONAL INFORMATION -->
+                    <h3>Personal Information</h3>
+
+
+                    <label>Full Name</label>
+
+                    <input type="text"
+                        id="fullName"
+                        placeholder="Enter your full name">
+
+
+                    <label>Email Address</label>
+
+                    <input type="email"
+                        id="email"
+                        placeholder="Enter your email">
+
+
+                    <label>Phone Number</label>
+
+                    <input type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number">
+
+
+                    <label>Location</label>
+
+                    <input type="text"
+                        id="location"
+                        placeholder="City, State">
+
+
+                    <label>LinkedIn Profile</label>
+
+                    <input type="text"
+                        id="linkedin"
+                        placeholder="LinkedIn profile link">
+
+
+                    <hr>
+
+
+                    <!-- MANAGE RESUME SECTIONS -->
+                    <h3>Manage Resume Sections</h3>
+
+                    <p class="resume-hint">
+                        Add the sections you need and remove the ones you don't.
+                    </p>
+
+
+                    <div class="resume-add-section">
+
+                        <label for="sectionSelect">
+                            Choose a section
+                        </label>
+
+
+                        <select id="sectionSelect">
+
+                            <option value="">
+                                Select a section
+                            </option>
+
+                            <option value="profile">
+                                Personal Profile
+                            </option>
+
+                            <option value="education">
+                                Education
+                            </option>
+
+                            <option value="skills">
+                                Technical Skills
+                            </option>
+
+                            <option value="softSkills">
+                                Soft Skills
+                            </option>
+
+                            <option value="experience">
+                                Internship / Work Experience
+                            </option>
+
+                            <option value="projects">
+                                Projects
+                            </option>
+
+                            <option value="certifications">
+                                Certifications
+                            </option>
+
+                            <option value="achievements">
+                                Achievements
+                            </option>
+
+                            <option value="languages">
+                                Languages
+                            </option>
+
+                            <option value="custom">
+                                Custom Section
+                            </option>
+
+                        </select>
+
+
+                        <button type="button" id="addSection">
+                            + Add Section
+                        </button>
+
+                    </div>
+
+
+                    <!-- DYNAMIC SECTION EDITORS -->
+                    <div id="sectionEditors"></div>
+
+
+                    <!-- CLEAR DETAILS -->
+                    <button type="button"
+                        id="clearResume"
+                        class="clear-resume">
+
+                        Clear Details
+
+                    </button>
+
+
+                </form>
+
+            </section>
+
+
+
+            <!-- RIGHT SIDE: LIVE RESUME PREVIEW -->
+            <section class="resume-preview-section">
+
+
+                <div class="preview-heading">
+
+                    <h2>Live Resume Preview</h2>
+
+                    <button type="button" id="downloadResume">
+                        Download as PDF
+                    </button>
+
+                </div>
+
+
+
+                <!-- A4 RESUME PREVIEW -->
+                <div id="resumePreview"
+                    class="resume-preview template-ats">
+
+
+                    <!-- PERSONAL DETAILS -->
+                    <div class="preview-personal">
+
+                        <h1 id="previewName">
+                            Your Name
+                        </h1>
+
+
+                        <p id="previewContact">
+                            Email | Phone | Location
+                        </p>
+
+
+                        <p id="previewLinkedin"></p>
+
+                    </div>
+
+
+
+                    <!-- DYNAMIC RESUME SECTIONS -->
+                    <div id="previewSections"></div>
+
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- RESUME BUILDER JAVASCRIPT -->
+    <script src="resume-builder.js"></script>
+
+</body>
+</html>

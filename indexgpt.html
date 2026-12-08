@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#067173">
+    <title>Skillora - Placement Preparation</title>
+
+    <!-- Existing styles used by the rest of Skillora -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Homepage-only styles: keeps other Skillora pages unchanged -->
+    <link rel="stylesheet" href="homepage.css">
+</head>
+<body class="home-page">
+
+    <!-- Navigation bar -->
+    <nav class="home-nav">
+        <a class="home-brand" href="#home" aria-label="Skillora home">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>Skillora</span>
+        </a>
+
+        <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main hero section. The existing background image is retained in style.css -->
+    <main>
+        <section id="home" class="home-hero">
+            <div class="hero-content">
+                <p class="hero-eyebrow">YOUR LEARNING JOURNEY STARTS HERE</p>
+
+                <h1 class="hero-title">
+                    <span class="title-line">Welcome to</span>
+                    <span class="title-line title-highlight">Skillora<span class="title-exclamation">!</span></span>
+                </h1>
+
+                <p class="hero-tagline" aria-label="Prepare. Practise. Progress.">
+                    <span>Prepare.</span>
+                    <span>Practise.</span>
+                    <span>Progress.</span>
+                </p>
+
+                <p class="hero-description">
+                    Your journey towards placement success<br class="desktop-break">
+                    starts here.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="register.html" class="hero-primary-button">
+                        Get Started <span aria-hidden="true">&#8594;</span>
+                    </a>
+                    <a href="login.html" class="hero-login-link">Login <span aria-hidden="true">&#8599;</span></a>
+                </div>
+
+                <div class="hero-scroll-cue" aria-hidden="true">
+                    <span class="scroll-line"></span>
+                    <span>Scroll to explore</span>
+                </div>
+            </div>
+
+            <span class="hero-orbit orbit-one" aria-hidden="true"></span>
+            <span class="hero-orbit orbit-two" aria-hidden="true"></span>
+        </section>
+
+        <!-- Existing homepage sections retained -->
+        <section id="about">
+            <h2>About Skillora</h2>
+            <p>From Campus Dreams to Career Success.</p>
+            <a href="about.html">Learn More</a>
+        </section>
+
+        <section id="features">
+            <h2>Our Features</h2>
+            <div class="feature-container">
+                <div class="feature-card">
+                    <h3>Aptitude Practice</h3>
+                    <p>Improve your problem-solving skills.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Technical Preparation</h3>
+                    <p>Build your technical knowledge.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Resume Building</h3>
+                    <p>Create a professional resume.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Mock Interviews</h3>
+                    <p>Practise your interview skills.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Get in touch with Skillora.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Skillora. All rights reserved.</p>
+        <p>Prepare. Practise. Progress.</p>
+    </footer>
+
+    <!-- Existing functionality + homepage-only animation and menu behaviour -->
+    <script src="script.js"></script>
+    <script src="homepage.js"></script>
+</body>
+</html>

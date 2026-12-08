@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HR Interview Practice - Skillora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="skillora-hr-interview">
+
+<nav>
+    <h2>Skillora</h2>
+    <div class="nav-links">
+        <a href="interviews.html">Mock Interviews</a>
+        <a href="student-dashboard.html">Dashboard</a>
+    </div>
+</nav>
+
+<main class="interview-practice-page">
+
+    <section class="practice-hero">
+        <span>MOCK INTERVIEW PRACTICE</span>
+        <h1>HR Interview Preparation</h1>
+        <p>Prepare for common HR questions and learn to present yourself confidently.</p>
+    </section>
+
+    <section class="practice-intro">
+        <h2>What is an HR Interview?</h2>
+        <p>
+            An HR interview evaluates your personality, communication,
+            confidence, career goals and suitability for a workplace.
+            It helps employers understand you beyond your technical skills.
+        </p>
+    </section>
+
+    <section class="hr-question-section">
+        <h2>Common HR Interview Questions</h2>
+        <p class="practice-subtitle">Explore these questions and learn how to structure your answers.</p>
+
+        <div class="hr-question">
+            <h3>01. Tell me about yourself.</h3>
+            <p><strong>What the interviewer expects:</strong> A brief introduction about your education, skills, interests and career goals.</p>
+            <div class="sample-answer">
+                <strong>Sample answer:</strong>
+                <p>
+                    I am a recent graduate with an interest in technology
+                    and problem-solving. I have developed skills in
+                    programming and teamwork through academic projects.
+                    I am eager to begin my career, learn from experienced
+                    professionals and contribute to an organisation.
+                </p>
+            </div>
+        </div>
+
+        <div class="hr-question">
+            <h3>02. What are your strengths?</h3>
+            <p><strong>What the interviewer expects:</strong> Relevant strengths supported by examples.</p>
+            <div class="sample-answer">
+                <strong>Sample answer:</strong>
+                <p>
+                    My strengths include adaptability, willingness to learn
+                    and problem-solving. I take responsibility for my work
+                    and try to improve whenever I receive feedback.
+                </p>
+            </div>
+        </div>
+
+        <div class="hr-question">
+            <h3>03. What is your weakness?</h3>
+            <p><strong>What the interviewer expects:</strong> Self-awareness and willingness to improve.</p>
+            <div class="sample-answer">
+                <strong>Sample answer:</strong>
+                <p>
+                    Earlier, I found it difficult to speak confidently
+                    in front of groups. I have been improving by
+                    participating in discussions and practising
+                    presentations.
+                </p>
+            </div>
+        </div>
+
+        <div class="hr-question">
+            <h3>04. Why should we hire you?</h3>
+            <p><strong>What the interviewer expects:</strong> Your relevant abilities and enthusiasm for the role.</p>
+            <div class="sample-answer">
+                <strong>Sample answer:</strong>
+                <p>
+                    I have a strong willingness to learn, a positive
+                    attitude and a foundation in the skills required
+                    for this role. I am ready to take responsibility
+                    and contribute while continuously developing myself.
+                </p>
+            </div>
+        </div>
+
+        <div class="hr-question">
+            <h3>05. Where do you see yourself in five years?</h3>
+            <p><strong>What the interviewer expects:</strong> Career direction and realistic ambition.</p>
+            <div class="sample-answer">
+                <strong>Sample answer:</strong>
+                <p>
+                    I see myself as a skilled professional who has
+                    gained practical experience, taken on greater
+                    responsibilities and made meaningful contributions
+                    to my organisation.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="hr-self-practice">
+
+        <span class="practice-label">YOUR TURN</span>
+        <h2>Practise Your Answers</h2>
+
+        <p>
+            Answer these questions in your own words.
+            Think like you are sitting in a real interview.
+        </p>
+
+        <form id="hrPracticeForm">
+
+            <div class="practice-input">
+                <label for="hrAnswer1">1. Tell me about yourself.</label>
+                <textarea id="hrAnswer1" required
+                    placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <div class="practice-input">
+                <label for="hrAnswer2">2. Why should we hire you?</label>
+                <textarea id="hrAnswer2" required
+                    placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <div class="practice-input">
+                <label for="hrAnswer3">3. What are your career goals?</label>
+                <textarea id="hrAnswer3" required
+                    placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <button type="submit" class="practice-submit">
+                Submit Practice Answers
+            </button>
+
+        </form>
+
+        <div id="hrPracticeResult"></div>
+
+    </section>
+
+    <a href="interviews.html" class="practice-back">
+        ← Back to Mock Interviews
+    </a>
+
+</main>
+
+<script>
+document.getElementById("hrPracticeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const answers = [
+        document.getElementById("hrAnswer1").value.trim(),
+        document.getElementById("hrAnswer2").value.trim(),
+        document.getElementById("hrAnswer3").value.trim()
+    ];
+
+    if (answers.some(answer => answer.length < 20)) {
+        document.getElementById("hrPracticeResult").textContent =
+            "Please write a little more detail in each answer before submitting.";
+        return;
+    }
+
+    document.getElementById("hrPracticeResult").innerHTML =
+        "<h3>Practice completed!</h3>" +
+        "<p>Your answers have been submitted for practice. Review your responses and compare them with the sample answers above.</p>";
+});
+</script>
+
+</body>
+</html>

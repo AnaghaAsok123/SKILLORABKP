@@ -1,0 +1,1234 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python Study Notes - Skillora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="skillora-python-notes">
+
+    <nav>
+        <h2>Skillora</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="python.html">Python Topics</a>
+            <a href="student-dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="python-notes-page">
+
+        <div class="notes-heading">
+            <span>PYTHON PROGRAMMING</span>
+            <h1 id="lessonTitle">Loading lesson...</h1>
+            <p id="lessonDescription"></p>
+        </div>
+
+        <article class="notes-content">
+
+            <div id="lessonContent"></div>
+
+            <section class="python-practice">
+                <h2>Test Your Knowledge</h2>
+                <p>Answer all 10 questions to check your understanding.</p>
+
+                <form id="pythonQuiz">
+                    <div id="quizQuestions"></div>
+
+                    <button type="submit" id="checkAnswers">
+                        Submit Answers
+                    </button>
+                </form>
+
+                <div id="quizResult"></div>
+            </section>
+
+        </article>
+
+        <div class="notes-navigation">
+            <a href="python.html">← Back to Python Topics</a>
+        </div>
+
+    </main>
+
+    <script>
+
+    // Each topic has its own notes, examples and quiz.
+
+    const lessons = {
+
+        introduction: {
+            title: "Introduction to Python",
+            description: "Understand Python, its features, applications and basic syntax.",
+
+            sections: [
+                {
+                    title: "1. What is Python?",
+                    text: [
+                        "Python is a high-level, interpreted, general-purpose programming language. It is popular because its syntax is simple, readable and easy to understand.",
+                        "Python was created by Guido van Rossum and was first released in 1991. It is widely used by beginners and professional developers."
+                    ]
+                },
+                {
+                    title: "2. Features of Python",
+                    bullets: [
+                        "Easy to learn: Its syntax is simple and readable.",
+                        "Interpreted: Python code is executed by an interpreter.",
+                        "High-level: Programmers do not need to manage low-level hardware details.",
+                        "Cross-platform: Python runs on Windows, macOS and Linux.",
+                        "Open-source: Python is freely available.",
+                        "Object-oriented: Python supports classes and objects.",
+                        "Large standard library: It provides many useful built-in modules."
+                    ]
+                },
+                {
+                    title: "3. Applications of Python",
+                    bullets: [
+                        "Web development using frameworks such as Django and Flask.",
+                        "Artificial Intelligence and Machine Learning.",
+                        "Data Science and data analysis.",
+                        "Automation and scripting.",
+                        "Scientific computing.",
+                        "Game and software development."
+                    ]
+                },
+                {
+                    title: "4. How Python Works",
+                    text: [
+                        "Python is commonly described as an interpreted language. In the standard CPython implementation, source code is compiled into bytecode and then executed by the Python virtual machine."
+                    ]
+                },
+                {
+                    title: "5. Installing and Running Python",
+                    text: [
+                        "Python can be downloaded from the official website: python.org.",
+                        "You can write Python programs using IDLE, Visual Studio Code or other Python-supported editors.",
+                        "Python source files normally use the .py extension. For example, hello.py."
+                    ]
+                },
+                {
+                    title: "6. Your First Python Program",
+                    text: [
+                        "The print() function displays information on the screen."
+                    ],
+                    code: 'print("Hello, World!")',
+                    output: "Hello, World!"
+                },
+                {
+                    title: "7. Python Syntax and Indentation",
+                    text: [
+                        "Syntax refers to the rules used to write a programming language. Python uses indentation, or spaces at the beginning of a line, to define blocks of code."
+                    ],
+                    code: 'if 10 > 5:\\n    print("10 is greater than 5")',
+                    output: "10 is greater than 5"
+                },
+                {
+                    title: "8. Comments in Python",
+                    text: [
+                        "Comments explain code and are ignored during normal execution. The # symbol starts a single-line comment."
+                    ],
+                    code: '# This is a comment\\nprint("Welcome to Python")',
+                    output: "Welcome to Python"
+                },
+                {
+                    title: "9. Important Points to Remember",
+                    bullets: [
+                        "Python was created by Guido van Rossum.",
+                        "Python was first released in 1991.",
+                        "Python is high-level and interpreted.",
+                        "Python is case-sensitive.",
+                        "Indentation defines code blocks.",
+                        "The print() function displays output.",
+                        "The # symbol starts a single-line comment."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["Who created Python?", ["James Gosling", "Guido van Rossum", "Dennis Ritchie", "Bjarne Stroustrup"], 1],
+                ["In which year was Python first released?", ["1985", "1995", "1991", "2000"], 2],
+                ["Which type of language is Python?", ["High-level", "Machine language", "Assembly language", "Markup language"], 0],
+                ["Which function displays output?", ["input()", "display()", "print()", "output()"], 2],
+                ["Which symbol starts a single-line comment?", ["//", "#", "/*", "@"], 1],
+                ["Which extension is used for Python files?", [".html", ".java", ".css", ".py"], 3],
+                ["What is indentation?", ["Spaces at the beginning of a code line", "A variable", "An operator", "A library"], 0],
+                ["Which is a Python application?", ["Data Science", "Machine Learning", "Web Development", "All of these"], 3],
+                ["Is Python case-sensitive?", ["Yes", "No"], 0],
+                ["What is the output of print('Welcome')?", ["Hello", "Welcome", "print()", "Error"], 1]
+            ]
+        },
+
+        variables: {
+            title: "Variables in Python",
+            description: "Learn how to create variables, assign values and use them in programs.",
+
+            sections: [
+                {
+                    title: "1. What is a Variable?",
+                    text: [
+                        "A variable is a named reference used to store a value in a program. Variables allow us to store information and use it whenever required.",
+                        "For example, a student's name, age and marks can be stored in separate variables."
+                    ],
+                    code: 'name = "Anu"\\nage = 20\\nmarks = 85\\n\\nprint(name)\\nprint(age)\\nprint(marks)',
+                    output: "Anu\\n20\\n85"
+                },
+                {
+                    title: "2. Creating Variables",
+                    text: [
+                        "Python variables are created when a value is assigned using the assignment operator (=). You do not need to declare a variable's type separately."
+                    ],
+                    code: 'city = "Kochi"\\ncount = 10\\nprice = 99.5',
+                    output: "Variables created successfully."
+                },
+                {
+                    title: "3. Variable Naming Rules",
+                    bullets: [
+                        "A variable name must begin with a letter or underscore.",
+                        "It cannot begin with a number.",
+                        "It can contain letters, numbers and underscores.",
+                        "Spaces are not allowed in variable names.",
+                        "Python keywords cannot be used as variable names.",
+                        "Variable names are case-sensitive."
+                    ],
+                    code: 'student_name = "Anu"\\n_age = 20\\nscore2 = 95',
+                    output: "Valid variable names"
+                },
+                {
+                    title: "4. Multiple Assignment",
+                    text: [
+                        "Python allows multiple variables to receive values in a single statement."
+                    ],
+                    code: 'a, b, c = 10, 20, 30\\nprint(a, b, c)',
+                    output: "10 20 30"
+                },
+                {
+                    title: "5. Reassigning Variables",
+                    text: [
+                        "A variable can be assigned a new value during program execution. The latest assigned value is used."
+                    ],
+                    code: 'x = 10\\nx = 25\\nprint(x)',
+                    output: "25"
+                },
+                {
+                    title: "6. Checking a Variable's Type",
+                    text: [
+                        "The type() function tells us the data type of the value stored in a variable."
+                    ],
+                    code: 'age = 20\\nprint(type(age))',
+                    output: "<class 'int'>"
+                },
+                {
+                    title: "7. Important Points",
+                    bullets: [
+                        "Variables store references to objects in Python.",
+                        "The assignment operator is =.",
+                        "Python is dynamically typed.",
+                        "Variable names are case-sensitive.",
+                        "Use meaningful variable names for readable code."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["What is a variable?", ["A loop", "A named reference used to store a value", "An operator", "A function"], 1],
+                ["Which symbol assigns a value?", ["==", "=", "!=", "+"], 1],
+                ["Which is a valid variable name?", ["2name", "student name", "student_name", "class"], 2],
+                ["Can a variable name begin with an underscore?", ["Yes", "No"], 0],
+                ["Are Python variable names case-sensitive?", ["Yes", "No"], 0],
+                ["What is the output of x = 5; x = 8; print(x)?", ["5", "8", "13", "Error"], 1],
+                ["Which function checks a value's type?", ["check()", "type()", "value()", "kind()"], 1],
+                ["What is the output of a, b = 2, 3; print(a)?", ["2", "3", "5", "Error"], 0],
+                ["Which name is invalid?", ["total_marks", "_count", "student1", "1student"], 3],
+                ["What does dynamic typing mean?", ["Types must always be declared", "A variable's type is determined at runtime", "Variables cannot change values", "Only integers are allowed"], 1]
+            ]
+        },
+
+        "data-types": {
+            title: "Python Data Types",
+            description: "Understand the different types of data supported by Python.",
+
+            sections: [
+                {
+                    title: "1. What are Data Types?",
+                    text: [
+                        "A data type describes the kind of value an object represents. Python provides several built-in data types for storing numbers, text and collections of values."
+                    ]
+                },
+                {
+                    title: "2. Numeric Data Types",
+                    bullets: [
+                        "int: Stores whole numbers, such as 10 and -5.",
+                        "float: Stores decimal numbers, such as 3.14.",
+                        "complex: Stores complex numbers, such as 2 + 3j."
+                    ],
+                    code: 'age = 20\\nprice = 99.5\\nnumber = 2 + 3j\\n\\nprint(type(age))\\nprint(type(price))\\nprint(type(number))',
+                    output: "<class 'int'>\\n<class 'float'>\\n<class 'complex'>"
+                },
+                {
+                    title: "3. String Data Type",
+                    text: [
+                        "A string (str) is a sequence of characters enclosed in single, double or triple quotes. Strings are used to store text."
+                    ],
+                    code: 'name = "Skillora"\\nprint(name)\\nprint(type(name))',
+                    output: "Skillora\\n<class 'str'>"
+                },
+                {
+                    title: "4. Boolean Data Type",
+                    text: [
+                        "The bool data type represents one of two values: True or False. It is commonly used in conditions and decision-making."
+                    ],
+                    code: 'is_active = True\\nprint(is_active)\\nprint(type(is_active))',
+                    output: "True\\n<class 'bool'>"
+                },
+                {
+                    title: "5. Sequence Data Types",
+                    bullets: [
+                        "List: An ordered, mutable collection.",
+                        "Tuple: An ordered, immutable collection.",
+                        "Range: Represents a sequence of integers."
+                    ],
+                    code: 'numbers = [10, 20, 30]\\ncolors = ("red", "blue")\\nvalues = range(5)\\n\\nprint(numbers)\\nprint(colors)\\nprint(list(values))',
+                    output: "[10, 20, 30]\\n('red', 'blue')\\n[0, 1, 2, 3, 4]"
+                },
+                {
+                    title: "6. Set and Dictionary",
+                    bullets: [
+                        "Set: An unordered collection of unique elements.",
+                        "Dictionary: Stores data as key-value pairs."
+                    ],
+                    code: 'items = {1, 2, 3}\\nstudent = {"name": "Anu", "age": 20}\\n\\nprint(items)\\nprint(student["name"])',
+                    output: "{1, 2, 3}\\nAnu"
+                },
+                {
+                    title: "7. Checking and Converting Data Types",
+                    text: [
+                        "The type() function checks the type of an object. Functions such as int(), float() and str() can convert compatible values into other types."
+                    ],
+                    code: 'x = "25"\\ny = int(x)\\nprint(y + 5)\\nprint(type(y))',
+                    output: "30\\n<class 'int'>"
+                },
+                {
+                    title: "8. Important Points",
+                    bullets: [
+                        "Python has several built-in data types.",
+                        "Lists are mutable, but tuples are immutable.",
+                        "Sets store unique elements.",
+                        "Dictionaries store key-value pairs.",
+                        "The type() function checks an object's type."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["Which data type stores whole numbers?", ["float", "int", "str", "bool"], 1],
+                ["Which data type stores decimal values?", ["int", "list", "float", "set"], 2],
+                ["Which is a Boolean value?", ["'True'", "1", "True", "Yes"], 2],
+                ["Which collection is mutable?", ["tuple", "list", "str", "int"], 1],
+                ["Which collection stores unique elements?", ["list", "tuple", "set", "str"], 2],
+                ["Which data type stores key-value pairs?", ["list", "set", "dictionary", "range"], 2],
+                ["What is the type of 'Hello'?", ["int", "str", "bool", "float"], 1],
+                ["Which function checks a data type?", ["type()", "input()", "print()", "len()"], 0],
+                ["What does int('10') return?", ["'10'", "10", "10.0", "Error"], 1],
+                ["Which data type is immutable?", ["list", "set", "dictionary", "tuple"], 3]
+            ]
+        },
+
+        operators: {
+            title: "Python Operators",
+            description: "Learn how operators perform calculations, comparisons and logical operations.",
+
+            sections: [
+                {
+                    title: "1. What are Operators?",
+                    text: [
+                        "Operators are special symbols or keywords used to perform operations on values and variables. The values on which operators work are called operands."
+                    ],
+                    code: 'a = 10\\nb = 5\\nprint(a + b)',
+                    output: "15"
+                },
+                {
+                    title: "2. Arithmetic Operators",
+                    text: ["Arithmetic operators perform mathematical calculations."],
+                    bullets: [
+                        "+ Addition",
+                        "- Subtraction",
+                        "* Multiplication",
+                        "/ Division",
+                        "% Modulus (remainder)",
+                        "// Floor division",
+                        "** Exponentiation"
+                    ],
+                    code: 'a = 10\\nb = 3\\nprint(a + b)\\nprint(a % b)\\nprint(a // b)\\nprint(a ** b)',
+                    output: "13\\n1\\n3\\n1000"
+                },
+                {
+                    title: "3. Comparison Operators",
+                    text: [
+                        "Comparison operators compare two values and return either True or False."
+                    ],
+                    bullets: ["== Equal to", "!= Not equal to", "> Greater than", "< Less than", ">= Greater than or equal to", "<= Less than or equal to"],
+                    code: 'a = 10\\nb = 5\\nprint(a > b)\\nprint(a == b)',
+                    output: "True\\nFalse"
+                },
+                {
+                    title: "4. Logical Operators",
+                    bullets: [
+                        "and: True when both conditions are True.",
+                        "or: True when at least one condition is True.",
+                        "not: Reverses a Boolean result."
+                    ],
+                    code: 'a = 10\\nprint(a > 5 and a < 20)\\nprint(a < 5 or a == 10)\\nprint(not(a > 5))',
+                    output: "True\\nTrue\\nFalse"
+                },
+                {
+                    title: "5. Assignment Operators",
+                    text: [
+                        "Assignment operators assign values to variables and can combine an operation with assignment."
+                    ],
+                    code: 'x = 10\\nx += 5\\nx *= 2\\nprint(x)',
+                    output: "30"
+                },
+                {
+                    title: "6. Membership Operators",
+                    text: [
+                        "Membership operators check whether a value exists in a sequence or collection. The operators are in and not in."
+                    ],
+                    code: 'colors = ["red", "blue", "green"]\\nprint("red" in colors)\\nprint("black" not in colors)',
+                    output: "True\\nTrue"
+                },
+                {
+                    title: "7. Identity Operators",
+                    text: [
+                        "The is operator checks whether two references point to the same object. The is not operator checks whether they refer to different objects. They are different from ==, which compares values."
+                    ],
+                    code: 'a = [1, 2]\\nb = a\\nc = [1, 2]\\nprint(a is b)\\nprint(a is c)\\nprint(a == c)',
+                    output: "True\\nFalse\\nTrue"
+                },
+                {
+                    title: "8. Important Points",
+                    bullets: [
+                        "Arithmetic operators perform calculations.",
+                        "Comparison operators return Boolean results.",
+                        "Logical operators combine conditions.",
+                        "Membership operators check for elements.",
+                        "Identity operators check object identity."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["Which operator is used for exponentiation?", ["^", "**", "//", "%"], 1],
+                ["What is 10 % 3?", ["3", "1", "0", "10"], 1],
+                ["Which operator checks equality?", ["=", "==", "!=", ">"], 1],
+                ["What does 10 // 3 return?", ["3.33", "4", "3", "1"], 2],
+                ["Which logical operator requires both conditions to be True?", ["or", "not", "and", "in"], 2],
+                ["Which operator checks membership?", ["is", "in", "==", "="], 1],
+                ["What does not True return?", ["True", "False", "None", "0"], 1],
+                ["What is the result of 5 > 2?", ["False", "True", "5", "2"], 1],
+                ["Which operator checks object identity?", ["==", "is", "in", "+="], 1],
+                ["What is the result of x = 5; x += 3; print(x)?", ["5", "3", "8", "15"], 2]
+            ]
+        },
+
+        conditionals: {
+            title: "Conditional Statements",
+            description: "Learn how Python makes decisions using if, elif and else.",
+
+            sections: [
+                {
+                    title: "1. What are Conditional Statements?",
+                    text: [
+                        "Conditional statements allow a program to make decisions based on whether a condition is True or False.",
+                        "They are used when different actions must be performed depending on different situations."
+                    ]
+                },
+                {
+                    title: "2. The if Statement",
+                    text: [
+                        "The if statement executes a block of code only when its condition is True."
+                    ],
+                    code: 'age = 20\\n\\nif age >= 18:\\n    print("Eligible to vote")',
+                    output: "Eligible to vote"
+                },
+                {
+                    title: "3. The if-else Statement",
+                    text: [
+                        "The else block executes when the if condition is False."
+                    ],
+                    code: 'number = 7\\n\\nif number % 2 == 0:\\n    print("Even")\\nelse:\\n    print("Odd")',
+                    output: "Odd"
+                },
+                {
+                    title: "4. The if-elif-else Statement",
+                    text: [
+                        "The elif keyword means else if. It is used to check additional conditions when earlier conditions are False."
+                    ],
+                    code: 'mark = 75\\n\\nif mark >= 90:\\n    print("A Grade")\\nelif mark >= 70:\\n    print("B Grade")\\nelse:\\n    print("Needs improvement")',
+                    output: "B Grade"
+                },
+                {
+                    title: "5. Nested if Statements",
+                    text: [
+                        "A nested if is an if statement placed inside another if statement. It is useful when a decision depends on multiple levels of conditions."
+                    ],
+                    code: 'age = 22\\nhas_id = True\\n\\nif age >= 18:\\n    if has_id:\\n        print("Entry allowed")',
+                    output: "Entry allowed"
+                },
+                {
+                    title: "6. Indentation in Conditions",
+                    text: [
+                        "Python uses indentation to identify the statements that belong to an if, elif or else block. Consistent indentation is important."
+                    ]
+                },
+                {
+                    title: "7. Important Points",
+                    bullets: [
+                        "if checks a condition.",
+                        "else handles the alternative case.",
+                        "elif checks additional conditions.",
+                        "Nested conditions contain one conditional statement inside another.",
+                        "A colon is written after the condition.",
+                        "Indentation defines the block."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["Which keyword begins a conditional statement?", ["for", "if", "def", "class"], 1],
+                ["Which block runs when the if condition is False?", ["if", "elif", "else", "try"], 2],
+                ["What does elif mean?", ["Else loop", "Else if", "End if", "Extra if"], 1],
+                ["Which symbol is written after an if condition?", [";", ":", ".", ","], 1],
+                ["What is the output if x = 10 and x > 5?", ["False", "True", "10", "Error"], 1],
+                ["What is a nested if?", ["An if inside another if", "An if inside a loop only", "A function", "A comment"], 0],
+                ["Which keyword checks another condition?", ["else", "elif", "break", "continue"], 1],
+                ["What happens if all if and elif conditions are False and there is no else?", ["The program stops", "No conditional block executes", "An error always occurs", "All blocks execute"], 1],
+                ["Which operator checks equality?", ["=", "==", "!=", ">"], 1],
+                ["What defines a Python conditional block?", ["Braces", "Indentation", "Quotation marks", "Parentheses"], 1]
+            ]
+        },
+
+        loops: {
+            title: "Loops in Python",
+            description: "Understand for loops, while loops and loop control statements.",
+
+            sections: [
+                {
+                    title: "1. What are Loops?",
+                    text: [
+                        "Loops are used to execute a block of code repeatedly. They reduce code repetition and make programs easier to maintain.",
+                        "Python mainly provides for loops and while loops."
+                    ]
+                },
+                {
+                    title: "2. The for Loop",
+                    text: [
+                        "A for loop is used to iterate over a sequence such as a list, string or range."
+                    ],
+                    code: 'for i in range(1, 6):\\n    print(i)',
+                    output: "1\\n2\\n3\\n4\\n5"
+                },
+                {
+                    title: "3. Understanding range()",
+                    text: [
+                        "The range() function generates a sequence of numbers. Its stop value is excluded.",
+                        "range(start, stop, step) accepts a starting value, stopping value and optional step."
+                    ],
+                    code: 'for i in range(2, 10, 2):\\n    print(i)',
+                    output: "2\\n4\\n6\\n8"
+                },
+                {
+                    title: "4. The while Loop",
+                    text: [
+                        "A while loop repeatedly executes a block as long as its condition remains True. Make sure the condition eventually becomes False to avoid an infinite loop."
+                    ],
+                    code: 'count = 1\\n\\nwhile count <= 3:\\n    print(count)\\n    count += 1',
+                    output: "1\\n2\\n3"
+                },
+                {
+                    title: "5. The break Statement",
+                    text: [
+                        "The break statement immediately terminates the nearest enclosing loop."
+                    ],
+                    code: 'for i in range(1, 6):\\n    if i == 4:\\n        break\\n    print(i)',
+                    output: "1\\n2\\n3"
+                },
+                {
+                    title: "6. The continue Statement",
+                    text: [
+                        "The continue statement skips the remaining statements in the current iteration and moves to the next iteration."
+                    ],
+                    code: 'for i in range(1, 5):\\n    if i == 3:\\n        continue\\n    print(i)',
+                    output: "1\\n2\\n4"
+                },
+                {
+                    title: "7. The pass Statement",
+                    text: [
+                        "The pass statement does nothing. It acts as a placeholder when a statement is syntactically required but no action is needed yet."
+                    ],
+                    code: 'for i in range(3):\\n    pass\\n\\nprint("Completed")',
+                    output: "Completed"
+                },
+                {
+                    title: "8. Nested Loops",
+                    text: [
+                        "A nested loop is a loop inside another loop. The inner loop completes its iterations for each iteration of the outer loop."
+                    ],
+                    code: 'for i in range(1, 3):\\n    for j in range(1, 3):\\n        print(i, j)',
+                    output: "1 1\\n1 2\\n2 1\\n2 2"
+                },
+                {
+                    title: "9. Important Points",
+                    bullets: [
+                        "for loops iterate over sequences.",
+                        "while loops continue while a condition is True.",
+                        "break exits a loop.",
+                        "continue skips the current iteration.",
+                        "pass acts as a placeholder.",
+                        "range() excludes its stop value."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["Which loop iterates over a sequence?", ["if", "for", "def", "try"], 1],
+                ["Which loop runs while a condition is True?", ["for", "while", "if", "class"], 1],
+                ["What does range(1, 5) generate?", ["1, 2, 3, 4, 5", "1, 2, 3, 4", "0, 1, 2, 3, 4", "2, 3, 4, 5"], 1],
+                ["Which statement immediately exits a loop?", ["continue", "pass", "break", "return"], 2],
+                ["Which statement skips the current iteration?", ["break", "continue", "pass", "exit"], 1],
+                ["What does pass do?", ["Stops a loop", "Skips every loop", "Acts as a placeholder", "Repeats the loop"], 2],
+                ["What is an infinite loop?", ["A loop that never ends naturally", "A loop that runs once", "A nested loop", "An empty loop"], 0],
+                ["Which loop is commonly used to iterate over a list?", ["for", "if", "try", "class"], 0],
+                ["What is a nested loop?", ["A loop inside another loop", "A loop after a function", "A loop with no condition", "A loop that cannot stop"], 0],
+                ["What does range(2, 8, 2) generate?", ["2, 4, 6", "2, 4, 6, 8", "1, 3, 5, 7", "2, 8"], 0]
+            ]
+        },
+
+        functions: {
+            title: "Functions in Python",
+            description: "Learn to create reusable blocks of code using functions.",
+
+            sections: [
+                {
+                    title: "1. What is a Function?",
+                    text: [
+                        "A function is a reusable block of code designed to perform a particular task. Functions help organize programs and reduce repeated code."
+                    ]
+                },
+                {
+                    title: "2. Defining a Function",
+                    text: [
+                        "Python uses the def keyword to define a function. A function body is identified by indentation."
+                    ],
+                    code: 'def greet():\\n    print("Hello, Student!")\\n\\ngreet()',
+                    output: "Hello, Student!"
+                },
+                {
+                    title: "3. Parameters and Arguments",
+                    text: [
+                        "Parameters are variable names written in a function definition. Arguments are the actual values supplied when calling the function."
+                    ],
+                    code: 'def greet(name):\\n    print("Hello", name)\\n\\ngreet("Anu")',
+                    output: "Hello Anu"
+                },
+                {
+                    title: "4. Return Statement",
+                    text: [
+                        "The return statement sends a result back to the function caller. A function without an explicit return statement returns None."
+                    ],
+                    code: 'def add(a, b):\\n    return a + b\\n\\nresult = add(10, 20)\\nprint(result)',
+                    output: "30"
+                },
+                {
+                    title: "5. Types of Arguments",
+                    bullets: [
+                        "Positional arguments: Values passed according to position.",
+                        "Keyword arguments: Values passed using parameter names.",
+                        "Default arguments: Parameters with predefined default values.",
+                        "Variable-length arguments: Allow a function to receive a varying number of arguments using *args or **kwargs."
+                    ],
+                    code: 'def greet(name, message="Welcome"):\\n    print(message, name)\\n\\ngreet("Anu")\\ngreet("Ravi", "Hello")',
+                    output: "Welcome Anu\\nHello Ravi"
+                },
+                {
+                    title: "6. Local and Global Variables",
+                    text: [
+                        "A local variable is created inside a function and is normally accessible only within that function.",
+                        "A global variable is defined outside functions. The global keyword can be used to assign to a global variable from inside a function."
+                    ],
+                    code: 'x = 10\\n\\ndef show():\\n    y = 20\\n    print(x, y)\\n\\nshow()',
+                    output: "10 20"
+                },
+                {
+                    title: "7. Lambda Functions",
+                    text: [
+                        "A lambda function is a small anonymous function created using the lambda keyword. It can contain a single expression."
+                    ],
+                    code: 'square = lambda x: x * x\\nprint(square(5))',
+                    output: "25"
+                },
+                {
+                    title: "8. Important Points",
+                    bullets: [
+                        "def defines a function.",
+                        "Arguments are passed when calling a function.",
+                        "return sends a value back.",
+                        "Functions improve code reuse.",
+                        "Lambda functions are anonymous functions."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["Which keyword defines a function?", ["function", "def", "fun", "define"], 1],
+                ["What does return do?", ["Repeats a function", "Sends a value back", "Defines a class", "Stops the entire program"], 1],
+                ["What is a parameter?", ["A variable in a function definition", "An output statement", "A loop", "A module"], 0],
+                ["What is an argument?", ["A function name", "A value supplied during a function call", "A keyword only", "A return type"], 1],
+                ["What does a function return without an explicit return statement?", ["0", "False", "None", "An error"], 2],
+                ["Which keyword creates an anonymous function?", ["def", "lambda", "return", "yield"], 1],
+                ["What is a local variable?", ["A variable defined inside a function", "A variable available everywhere", "A module", "A constant"], 0],
+                ["Which symbol is used for variable-length positional arguments?", ["**", "&&", "*", "##"], 2],
+                ["What is a default argument?", ["An argument with a predefined value", "An invalid argument", "A global variable", "A return value"], 0],
+                ["Why are functions useful?", ["They increase repetition", "They organize and reuse code", "They replace all variables", "They prevent all errors"], 1]
+            ]
+        },
+
+        collections: {
+            title: "Python Collections",
+            description: "Explore lists, tuples, sets and dictionaries with practical examples.",
+
+            sections: [
+                {
+                    title: "1. What are Collections?",
+                    text: [
+                        "Collections are data structures used to store multiple values in a single variable. Python provides four commonly used built-in collection types: list, tuple, set and dictionary."
+                    ]
+                },
+                {
+                    title: "2. Lists",
+                    text: [
+                        "A list is an ordered and mutable collection. It allows duplicate values and supports indexing."
+                    ],
+                    code: 'fruits = ["apple", "banana", "mango"]\\nprint(fruits[0])\\nfruits.append("orange")\\nprint(fruits)',
+                    output: "apple\\n['apple', 'banana', 'mango', 'orange']"
+                },
+                {
+                    title: "3. Tuples",
+                    text: [
+                        "A tuple is an ordered and immutable collection. Once created, its elements cannot be changed through normal item assignment."
+                    ],
+                    code: 'colors = ("red", "blue", "green")\\nprint(colors[1])\\nprint(len(colors))',
+                    output: "blue\\n3"
+                },
+                {
+                    title: "4. Sets",
+                    text: [
+                        "A set is an unordered collection of unique elements. Duplicate values are removed. Sets do not support indexing."
+                    ],
+                    code: 'numbers = {1, 2, 2, 3}\\nprint(numbers)\\nprint(2 in numbers)',
+                    output: "{1, 2, 3}\\nTrue"
+                },
+                {
+                    title: "5. Dictionaries",
+                    text: [
+                        "A dictionary stores data as key-value pairs. Keys must be unique. Values are accessed using their corresponding keys."
+                    ],
+                    code: 'student = {\\n    "name": "Anu",\\n    "age": 20\\n}\\n\\nprint(student["name"])\\nstudent["age"] = 21\\nprint(student["age"])',
+                    output: "Anu\\n21"
+                },
+                {
+                    title: "6. Common Collection Operations",
+                    bullets: [
+                        "append(): Adds an item to a list.",
+                        "remove(): Removes a matching item from a list.",
+                        "add(): Adds an item to a set.",
+                        "keys(): Returns dictionary keys.",
+                        "values(): Returns dictionary values.",
+                        "len(): Returns the number of elements."
+                    ]
+                },
+                {
+                    title: "7. Comparing Collections",
+                    bullets: [
+                        "List: Ordered, mutable, duplicates allowed.",
+                        "Tuple: Ordered, immutable, duplicates allowed.",
+                        "Set: Unordered, mutable, unique elements.",
+                        "Dictionary: Key-value pairs, mutable, unique keys."
+                    ]
+                },
+                {
+                    title: "8. Important Points",
+                    bullets: [
+                        "Lists use square brackets [].",
+                        "Tuples use parentheses ().",
+                        "Sets use curly braces {}.",
+                        "Dictionaries store key-value pairs.",
+                        "Choose a collection based on how you need to store and access data."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["Which collection is mutable and ordered?", ["Tuple", "List", "Set", "String"], 1],
+                ["Which collection is immutable?", ["List", "Dictionary", "Tuple", "Set"], 2],
+                ["Which collection stores unique elements?", ["List", "Set", "Tuple", "String"], 1],
+                ["Which collection stores key-value pairs?", ["List", "Set", "Dictionary", "Tuple"], 2],
+                ["Which method adds an item to a list?", ["add()", "append()", "inserted()", "push()"], 1],
+                ["How do you access a dictionary value?", ["By key", "Only by position", "By set index", "By value type"], 0],
+                ["Which collection does not support indexing?", ["List", "Tuple", "Set", "String"], 2],
+                ["What happens to duplicate elements in a set?", ["They remain", "They are removed", "They become keys", "They cause an error"], 1],
+                ["Which brackets create a list?", ["()", "{}", "[]", "<>"], 2],
+                ["Which function returns the number of items?", ["type()", "len()", "range()", "sum()"], 1]
+            ]
+        },
+
+        oops: {
+            title: "Object-Oriented Programming",
+            description: "Understand classes, objects, constructors, inheritance and polymorphism.",
+
+            sections: [
+                {
+                    title: "1. What is OOP?",
+                    text: [
+                        "Object-Oriented Programming (OOP) is a programming approach that organizes code using classes and objects.",
+                        "It helps structure large programs and supports code reuse, modularity and maintainability."
+                    ]
+                },
+                {
+                    title: "2. Classes and Objects",
+                    text: [
+                        "A class is a blueprint that defines attributes and methods. An object is an instance of a class."
+                    ],
+                    code: 'class Student:\\n    def display(self):\\n        print("Hello Student")\\n\\ns1 = Student()\\ns1.display()',
+                    output: "Hello Student"
+                },
+                {
+                    title: "3. The __init__() Constructor",
+                    text: [
+                        "The __init__() method is commonly used to initialize an object's attributes when an object is created. Python calls it automatically during instance creation."
+                    ],
+                    code: 'class Student:\\n    def __init__(self, name):\\n        self.name = name\\n\\ns1 = Student("Anu")\\nprint(s1.name)',
+                    output: "Anu"
+                },
+                {
+                    title: "4. The self Parameter",
+                    text: [
+                        "The self parameter refers to the current instance of a class. It is used to access that object's attributes and methods. It is written explicitly in instance method definitions."
+                    ]
+                },
+                {
+                    title: "5. Inheritance",
+                    text: [
+                        "Inheritance allows a class to reuse and extend the attributes and methods of another class. The existing class is called the parent or base class, and the new class is called the child or derived class."
+                    ],
+                    code: 'class Animal:\\n    def speak(self):\\n        print("Animal sound")\\n\\nclass Dog(Animal):\\n    pass\\n\\nd = Dog()\\nd.speak()',
+                    output: "Animal sound"
+                },
+                {
+                    title: "6. Polymorphism",
+                    text: [
+                        "Polymorphism means that the same interface or method name can work with different object types. Different classes can provide their own implementations of a method."
+                    ],
+                    code: 'class Cat:\\n    def sound(self):\\n        print("Meow")\\n\\nclass Dog:\\n    def sound(self):\\n        print("Bark")\\n\\nfor animal in [Cat(), Dog()]:\\n    animal.sound()',
+                    output: "Meow\\nBark"
+                },
+                {
+                    title: "7. Encapsulation",
+                    text: [
+                        "Encapsulation groups data and the methods that operate on it within a class. Python uses naming conventions and mechanisms such as properties to help control access to attributes."
+                    ]
+                },
+                {
+                    title: "8. Abstraction",
+                    text: [
+                        "Abstraction focuses on exposing essential behaviour while hiding implementation details. Python supports abstract base classes through the abc module."
+                    ]
+                },
+                {
+                    title: "9. Important Points",
+                    bullets: [
+                        "A class is a blueprint.",
+                        "An object is an instance of a class.",
+                        "__init__() initializes an instance.",
+                        "self refers to the current instance.",
+                        "Inheritance supports code reuse.",
+                        "Polymorphism allows different implementations through a common interface.",
+                        "Encapsulation and abstraction help organize complex systems."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["What is a class?", ["An object instance", "A blueprint for objects", "A loop", "A variable"], 1],
+                ["What is an object?", ["An instance of a class", "A module", "A keyword", "A function only"], 0],
+                ["Which method initializes an object?", ["start()", "__init__()", "main()", "create()"], 1],
+                ["What does self refer to?", ["Parent class", "Current instance", "Module", "Constructor"], 1],
+                ["Which OOP concept supports code reuse?", ["Inheritance", "Comments", "Iteration", "Casting"], 0],
+                ["What is polymorphism?", ["One interface with different behaviours", "Deleting objects", "Creating variables", "Looping over numbers"], 0],
+                ["Which concept groups data and methods?", ["Encapsulation", "Iteration", "Compilation", "Recursion"], 0],
+                ["What is abstraction?", ["Showing implementation details only", "Hiding unnecessary implementation details", "Removing all methods", "Creating multiple files"], 1],
+                ["Which class is inherited from?", ["Child class", "Parent class", "Instance", "Method"], 1],
+                ["Which keyword defines a class?", ["object", "def", "class", "new"], 2]
+            ]
+        },
+
+        exceptions: {
+            title: "Exception Handling",
+            description: "Learn how to identify and handle runtime errors using try, except and finally.",
+
+            sections: [
+                {
+                    title: "1. What is an Exception?",
+                    text: [
+                        "An exception is an event that occurs during program execution and interrupts the normal flow of the program.",
+                        "Examples include dividing by zero, accessing a missing list index and converting invalid text into a number."
+                    ]
+                },
+                {
+                    title: "2. Syntax Errors and Exceptions",
+                    text: [
+                        "A syntax error occurs when code breaks Python's grammar rules. An exception occurs when an error is raised during execution, even though the code may be syntactically valid."
+                    ]
+                },
+                {
+                    title: "3. The try and except Blocks",
+                    text: [
+                        "The try block contains code that may raise an exception. The except block handles a matching exception."
+                    ],
+                    code: 'try:\\n    number = 10 / 0\\nexcept ZeroDivisionError:\\n    print("Cannot divide by zero")',
+                    output: "Cannot divide by zero"
+                },
+                {
+                    title: "4. Handling Multiple Exceptions",
+                    text: [
+                        "A program can use multiple except blocks to handle different exception types separately."
+                    ],
+                    code: 'try:\\n    number = int("hello")\\nexcept ValueError:\\n    print("Invalid number")\\nexcept TypeError:\\n    print("Incorrect type")',
+                    output: "Invalid number"
+                },
+                {
+                    title: "5. The else Block",
+                    text: [
+                        "The else block executes when the try block completes without raising an exception."
+                    ],
+                    code: 'try:\\n    number = int("25")\\nexcept ValueError:\\n    print("Invalid input")\\nelse:\\n    print(number)',
+                    output: "25"
+                },
+                {
+                    title: "6. The finally Block",
+                    text: [
+                        "The finally block executes whether an exception occurs or not. It is commonly used for cleanup operations."
+                    ],
+                    code: 'try:\\n    print("Working")\\nfinally:\\n    print("Finished")',
+                    output: "Working\\nFinished"
+                },
+                {
+                    title: "7. Raising Exceptions",
+                    text: [
+                        "The raise keyword is used to explicitly raise an exception. It can be useful when input does not meet a required condition."
+                    ],
+                    code: 'age = 15\\n\\nif age < 18:\\n    raise ValueError("Age must be 18 or above")',
+                    output: "ValueError: Age must be 18 or above"
+                },
+                {
+                    title: "8. Common Exceptions",
+                    bullets: [
+                        "ZeroDivisionError: Division by zero.",
+                        "ValueError: A value has an inappropriate format.",
+                        "TypeError: An operation is used with an unsuitable type.",
+                        "IndexError: A sequence index is out of range.",
+                        "KeyError: A dictionary key is missing.",
+                        "FileNotFoundError: A requested file cannot be found."
+                    ]
+                },
+                {
+                    title: "9. Important Points",
+                    bullets: [
+                        "try contains potentially risky code.",
+                        "except handles exceptions.",
+                        "else runs when no exception occurs in try.",
+                        "finally runs whether an exception occurs or not.",
+                        "raise explicitly raises an exception."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["What is an exception?", ["A comment", "An event that interrupts normal execution", "A variable", "A loop"], 1],
+                ["Which block contains risky code?", ["except", "finally", "try", "else"], 2],
+                ["Which block handles an exception?", ["try", "except", "else", "class"], 1],
+                ["Which exception occurs when dividing by zero?", ["ValueError", "TypeError", "ZeroDivisionError", "IndexError"], 2],
+                ["When does else execute?", ["When an exception occurs", "When try completes without an exception", "Always before try", "Only after finally"], 1],
+                ["Which block is commonly used for cleanup?", ["if", "else", "finally", "for"], 2],
+                ["Which keyword explicitly raises an exception?", ["throw", "raise", "error", "except"], 1],
+                ["Which exception can occur when converting 'hello' to int?", ["ValueError", "IndexError", "KeyError", "NameError"], 0],
+                ["What happens if an exception is not handled?", ["It is always ignored", "It can terminate normal program execution", "It becomes a comment", "It changes into a loop"], 1],
+                ["Which exception occurs when a list index is out of range?", ["KeyError", "IndexError", "ValueError", "ImportError"], 1]
+            ]
+        },
+
+        "file-handling": {
+            title: "File Handling in Python",
+            description: "Learn how to open, read, write and manage files using Python.",
+
+            sections: [
+                {
+                    title: "1. What is File Handling?",
+                    text: [
+                        "File handling allows a Python program to store information in files and retrieve it later. It is useful for working with text documents, reports and other data."
+                    ]
+                },
+                {
+                    title: "2. Opening a File",
+                    text: [
+                        "The open() function is used to open a file. It accepts a file path and a mode that determines how the file will be used."
+                    ],
+                    code: 'file = open("sample.txt", "r")\\nfile.close()',
+                    output: "The file is opened and then closed."
+                },
+                {
+                    title: "3. File Opening Modes",
+                    bullets: [
+                        "r: Read an existing file.",
+                        "w: Write to a file, replacing existing content.",
+                        "a: Append content to the end of a file.",
+                        "x: Create a new file and fail if it already exists.",
+                        "b: Binary mode.",
+                        "t: Text mode, which is the default."
+                    ]
+                },
+                {
+                    title: "4. Reading a File",
+                    text: [
+                        "The read() method reads file content. readline() reads one line, while readlines() returns lines as a list."
+                    ],
+                    code: 'with open("sample.txt", "r") as file:\\n    content = file.read()\\n    print(content)',
+                    output: "Displays the contents of sample.txt"
+                },
+                {
+                    title: "5. Writing to a File",
+                    text: [
+                        "The write() method writes text into a file. The w mode creates a file if it does not exist and replaces existing content if it does."
+                    ],
+                    code: 'with open("sample.txt", "w") as file:\\n    file.write("Welcome to Python")',
+                    output: "Text written to sample.txt"
+                },
+                {
+                    title: "6. Appending to a File",
+                    text: [
+                        "The a mode adds new content to the end of an existing file without replacing its earlier content."
+                    ],
+                    code: 'with open("sample.txt", "a") as file:\\n    file.write("\\\\nLearning File Handling")',
+                    output: "New text added to the file."
+                },
+                {
+                    title: "7. The with Statement",
+                    text: [
+                        "The with statement is recommended for working with files because it automatically closes the file when the block is exited, including when an exception occurs."
+                    ],
+                    code: 'with open("sample.txt", "r") as file:\\n    print(file.read())',
+                    output: "Displays file content and closes the file automatically."
+                },
+                {
+                    title: "8. Important Points",
+                    bullets: [
+                        "open() opens a file.",
+                        "read() reads file content.",
+                        "write() writes content.",
+                        "append mode adds content at the end.",
+                        "close() closes an open file.",
+                        "The with statement manages file closing automatically."
+                    ]
+                }
+            ],
+
+            quiz: [
+                ["Which function opens a file?", ["read()", "open()", "file()", "start()"], 1],
+                ["Which mode reads a file?", ["w", "a", "r", "x"], 2],
+                ["Which mode replaces existing content?", ["r", "w", "a", "b"], 1],
+                ["Which mode adds content to the end?", ["a", "r", "x", "t"], 0],
+                ["Which method reads all file content as a string?", ["write()", "read()", "close()", "append()"], 1],
+                ["Which method writes text to a file?", ["read()", "write()", "readline()", "open()"], 1],
+                ["What does close() do?", ["Deletes a file", "Closes an open file", "Reads a line", "Creates a folder"], 1],
+                ["What is an advantage of using with?", ["Automatically manages file closing", "Always deletes the file", "Prevents all errors", "Changes the file name"], 0],
+                ["Which mode creates a new file and fails if it already exists?", ["w", "r", "x", "a"], 2],
+                ["What does readlines() return?", ["A list of lines", "A number", "A file name", "A Boolean"], 0]
+            ]
+        }
+
+    };
+
+
+    // Read the selected topic from the URL.
+
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get("topic") || "introduction";
+
+    const lesson = lessons[topic];
+
+    const lessonTitle = document.getElementById("lessonTitle");
+    const lessonDescription = document.getElementById("lessonDescription");
+    const lessonContent = document.getElementById("lessonContent");
+    const quizQuestions = document.getElementById("quizQuestions");
+
+
+    // Display the selected lesson.
+
+    if (!lesson) {
+
+        lessonTitle.textContent = "Topic Not Found";
+        lessonDescription.textContent = "Please return to the Python topic list and select a valid topic.";
+
+        lessonContent.innerHTML = `
+            <p>We could not find this lesson.</p>
+            <a href="python.html">Return to Python Topics</a>
+        `;
+
+        document.querySelector(".python-practice").style.display = "none";
+
+    } else {
+
+        document.title = lesson.title + " - Skillora";
+
+        lessonTitle.textContent = lesson.title;
+        lessonDescription.textContent = lesson.description;
+
+
+        // Render lesson sections.
+
+        lesson.sections.forEach(section => {
+
+            let html = `<section><h2>${section.title}</h2>`;
+
+            if (section.text) {
+                section.text.forEach(paragraph => {
+                    html += `<p>${paragraph}</p>`;
+                });
+            }
+
+            if (section.bullets) {
+                html += "<ul>";
+
+                section.bullets.forEach(item => {
+                    html += `<li>${item}</li>`;
+                });
+
+                html += "</ul>";
+            }
+
+            if (section.code) {
+                html += `
+                    <div class="python-code">
+                        <span>Python Example</span>
+                        <pre><code>${section.code}</code></pre>
+                    </div>
+                `;
+            }
+
+            if (section.output) {
+                html += `
+                    <h3>Output</h3>
+                    <div class="python-output">${section.output}</div>
+                `;
+            }
+
+            html += "</section>";
+
+            lessonContent.innerHTML += html;
+
+        });
+
+
+        // Render the topic-specific quiz.
+
+        lesson.quiz.forEach((question, index) => {
+
+            let html = `
+                <div class="practice-question">
+                    <p><strong>${index + 1}. ${question[0]}</strong></p>
+            `;
+
+            question[1].forEach((option, optionIndex) => {
+
+                html += `
+                    <label>
+                        <input
+                            type="radio"
+                            name="q${index}"
+                            value="${optionIndex}"
+                        >
+                        ${option}
+                    </label>
+                `;
+
+            });
+
+            html += "</div>";
+
+            quizQuestions.innerHTML += html;
+
+        });
+
+
+        // Check quiz answers.
+
+        document.getElementById("pythonQuiz").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let score = 0;
+            let unanswered = 0;
+
+            lesson.quiz.forEach((question, index) => {
+
+                const selected = document.querySelector(
+                    `input[name="q${index}"]:checked`
+                );
+
+                if (!selected) {
+                    unanswered++;
+                } else if (Number(selected.value) === question[2]) {
+                    score++;
+                }
+
+            });
+
+            const result = document.getElementById("quizResult");
+
+            if (unanswered > 0) {
+
+                result.textContent =
+                    "Please answer all 10 questions. You have " +
+                    unanswered + " unanswered question(s).";
+
+                result.style.color = "#b7791f";
+
+                return;
+            }
+
+            result.innerHTML = `
+                <h3>Your Score: ${score} / 10</h3>
+                <p>
+                    ${
+                        score >= 8
+                        ? "Excellent work! Keep it up!"
+                        : score >= 5
+                        ? "Good effort! Revise the notes and try again."
+                        : "Keep practising! Review the lesson and try again."
+                    }
+                </p>
+            `;
+
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+    }
+
+    </script>
+
+</body>
+</html>

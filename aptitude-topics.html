@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Explore Aptitude Topics - Skillora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="skillora-aptitude-topics">
+
+    <nav class="aptitude-topics-nav">
+        <h2>Skillora</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="aptitude.html">Aptitude Practice</a>
+            <a href="student-dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="aptitude-topics-page">
+
+        <a href="aptitude.html" class="aptitude-back-link">
+            ← Back to Aptitude Practice
+        </a>
+
+        <section class="aptitude-topics-hero">
+            <span class="aptitude-topics-label">YOUR LEARNING PATH</span>
+
+            <h1 id="categoryTitle">Explore Topics</h1>
+
+            <p id="categoryDescription">
+                Choose a topic and strengthen your aptitude skills.
+            </p>
+
+            <div class="aptitude-topic-stat">
+                <strong id="topicCount">0</strong>
+                <span>Topics to explore</span>
+            </div>
+        </section>
+
+        <section class="aptitude-topic-section">
+
+            <div class="aptitude-topic-heading">
+                <div>
+                    <span class="aptitude-topics-label">START LEARNING</span>
+                    <h2>Choose a Topic</h2>
+                </div>
+            </div>
+
+            <div class="aptitude-topic-grid" id="topicGrid">
+                <!-- Topics will be displayed here -->
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        const categories = {
+
+            quantitative: {
+                title: "Quantitative Aptitude",
+                description: "Build your numerical ability and improve your mathematical problem-solving skills.",
+                topics: [
+                    { id: "percentages", title: "Percentages" },
+                    { id: "profit-loss", title: "Profit and Loss" },
+                    { id: "ratio", title: "Ratio and Proportion" },
+                    { id: "averages", title: "Averages" },
+                    { id: "time-work", title: "Time and Work" },
+                    { id: "speed-distance", title: "Speed, Distance and Time" },
+                    { id: "simple-interest", title: "Simple Interest" },
+                    { id: "number-system", title: "Number System" }
+                ]
+            },
+
+            logical: {
+                title: "Logical Reasoning",
+                description: "Develop analytical thinking and learn to solve logical problems systematically.",
+                topics: [
+                    { id: "number-series", title: "Number Series" },
+                    { id: "coding-decoding", title: "Coding and Decoding" },
+                    { id: "blood-relations", title: "Blood Relations" },
+                    { id: "directions", title: "Direction Sense" },
+                    { id: "seating", title: "Seating Arrangement" },
+                    { id: "syllogisms", title: "Syllogisms" },
+                    { id: "analogies", title: "Analogies" },
+                    { id: "odd-one-out", title: "Odd One Out" }
+                ]
+            },
+
+            verbal: {
+                title: "Verbal Ability",
+                description: "Improve your English language skills, grammar, vocabulary and comprehension.",
+                topics: [
+                    { id: "synonyms", title: "Synonyms" },
+                    { id: "antonyms", title: "Antonyms" },
+                    { id: "sentence-correction", title: "Sentence Correction" },
+                    { id: "articles", title: "Articles" },
+                    { id: "prepositions", title: "Prepositions" },
+                    { id: "tenses", title: "Tenses" },
+                    { id: "fill-blanks", title: "Fill in the Blanks" },
+                    { id: "comprehension", title: "Reading Comprehension" }
+                ]
+            },
+
+            data: {
+                title: "Data Interpretation",
+                description: "Learn to understand, analyse and interpret information presented through data.",
+                topics: [
+                    { id: "tables", title: "Tables" },
+                    { id: "bar-graphs", title: "Bar Graphs" },
+                    { id: "pie-charts", title: "Pie Charts" },
+                    { id: "line-graphs", title: "Line Graphs" },
+                    { id: "caselets", title: "Caselets" },
+                    { id: "mixed-data", title: "Mixed Data Interpretation" }
+                ]
+            }
+
+        };
+
+
+        const params = new URLSearchParams(window.location.search);
+        const selectedCategory = params.get("category");
+
+        const category = categories[selectedCategory];
+
+        const titleElement = document.getElementById("categoryTitle");
+        const descriptionElement = document.getElementById("categoryDescription");
+        const countElement = document.getElementById("topicCount");
+        const topicGrid = document.getElementById("topicGrid");
+
+
+        if (category) {
+
+            document.title = category.title + " - Skillora";
+
+            titleElement.textContent = category.title;
+            descriptionElement.textContent = category.description;
+            countElement.textContent = category.topics.length;
+
+            category.topics.forEach((topic, index) => {
+
+                const card = document.createElement("a");
+
+                card.href = "aptitude-practice.html?topic=" + topic.id;
+                card.className = "aptitude-topic-item";
+
+                card.innerHTML = `
+                    <span class="aptitude-topic-number">
+                        ${String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <div class="aptitude-topic-name">
+                        <h3>${topic.title}</h3>
+                        <span>Start learning</span>
+                    </div>
+
+                    <span class="aptitude-topic-arrow">↗</span>
+                `;
+
+                topicGrid.appendChild(card);
+
+            });
+
+        } else {
+
+            titleElement.textContent = "Category Not Found";
+            descriptionElement.textContent =
+                "Please return to Aptitude Practice and choose a valid category.";
+
+            countElement.textContent = "0";
+
+        }
+
+    </script>
+
+</body>
+</html>

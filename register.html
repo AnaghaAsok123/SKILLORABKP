@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Skillora</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="skillora-register">
+
+    <!-- Navigation -->
+    <nav class="register-nav">
+
+        <a href="index.html" class="register-brand">
+            <span class="register-logo">S</span>
+            <span>Skillora</span>
+        </a>
+
+        <div>
+            <span>Already a member?</span>
+            <a href="login.html">Login</a>
+        </div>
+
+    </nav>
+
+    <main class="register-wrapper">
+
+        <!-- Welcome Panel -->
+        <section class="register-welcome">
+
+            <div class="register-welcome-content">
+
+                <span class="register-tag">START YOUR JOURNEY</span>
+
+                <h1>Every Great Career Begins With A First Step.</h1>
+
+                <p>
+                    Create your Skillora account and begin building
+                    the skills, knowledge and confidence you need
+                    for your future.
+                </p>
+
+                <div class="register-decoration">
+
+                    <div class="register-circle circle-one"></div>
+                    <div class="register-circle circle-two"></div>
+
+                    <div class="register-words">
+                        <span>DISCOVER</span>
+                        <span>DEVELOP</span>
+                        <span>ACHIEVE</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="register-welcome-footer">
+                From Campus Dreams to Career Success.
+            </div>
+
+        </section>
+
+        <!-- Registration Form -->
+        <section class="register-form-section">
+
+            <div class="register-card">
+
+                <div class="register-heading">
+
+                    <span class="register-small-heading">
+                        JOIN SKILLORA
+                    </span>
+
+                    <h2>Create Your Account</h2>
+
+                    <p>
+                        Let's get you started on your career journey.
+                    </p>
+
+                </div>
+
+                <form id="registerForm">
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                    <label for="role">Select Your Role</label>
+
+                    <select id="role" required>
+                        <option value="Student">Student</option>
+                        <option value="Teacher">Teacher</option>
+                    </select>
+
+                    <button type="submit" class="register-button">
+                        Create Account
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="register-login">
+
+                    <p>Already have an account?</p>
+
+                    <a href="login.html">Login Here</a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
